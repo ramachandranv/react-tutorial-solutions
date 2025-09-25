@@ -1,4 +1,5 @@
 import React from "react";
+import PropTypes from "prop-types";
 import Square from "./Square";
 import "../index.css";
 
@@ -69,5 +70,11 @@ class Board extends React.Component {
     );
   }
 }
+
+Board.propTypes = {
+  squares: PropTypes.arrayOf(PropTypes.string).isRequired,
+  winningSquares: PropTypes.arrayOf(PropTypes.number).isRequired,
+  onClick: PropTypes.func.isRequired
+};
 
 export default Board;
