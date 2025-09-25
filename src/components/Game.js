@@ -117,8 +117,8 @@ class Game extends React.Component {
       status: "",
       win: {}
     };
-    for (let i = 0; i < lines.length; i++) {
-      const [a, b, c] = lines[i];
+    for (const line of lines) {
+      const [a, b, c] = line;
       if (
         squares[a] &&
         squares[a] === squares[b] &&
@@ -143,7 +143,7 @@ class Game extends React.Component {
     const history = this.state.history;
     const current = history[this.state.stepNumber];
     const result = this.calculateWinner(current.squares);
-    const gameStatus = result && result.status ? result.status : null;
+    const gameStatus = result?.status ?? null;
 
     const moves = history.map((move, index) => {
       const desc = index ? "Go to move #" + index : "Go to game start";
@@ -155,10 +155,9 @@ class Game extends React.Component {
         active = "normal";
       }
       return (
-        <li key={index}>
+        <li key={`move-${move.moveNumber}-${move.location.col}-${move.location.row}`}>
           <button
             className={active}
-            key={`${move.location.col}_${move.location.row}`}
             onClick={() => this.jumpTo(index)}
           >
             {`${desc} (${move.location.col}, ${move.location.row})`}
